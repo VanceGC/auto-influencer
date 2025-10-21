@@ -68,14 +68,14 @@ export default function DashboardLayout({
             <div className="relative group">
               <div className="relative">
                 <img
-                  src={APP_LOGO}
-                  alt={APP_TITLE}
+                  src="/logo.png"
+                  alt="Auto Influencer"
                   className="h-20 w-20 rounded-xl object-cover shadow"
                 />
               </div>
             </div>
             <div className="text-center space-y-2">
-              <h1 className="text-2xl font-bold tracking-tight">{APP_TITLE}</h1>
+              <h1 className="text-2xl font-bold tracking-tight">Auto Influencer</h1>
               <p className="text-sm text-muted-foreground">
                 Please sign in to continue
               </p>
@@ -178,9 +178,9 @@ function DashboardLayoutContent({
               {isCollapsed ? (
                 <div className="relative h-8 w-8 shrink-0 group">
                   <img
-                    src={APP_LOGO}
+                    src="/logo.png"
                     className="h-8 w-8 rounded-md object-cover ring-1 ring-border"
-                    alt="Logo"
+                    alt="Auto Influencer"
                   />
                   <button
                     onClick={toggleSidebar}
@@ -193,12 +193,12 @@ function DashboardLayoutContent({
                 <>
                   <div className="flex items-center gap-3 min-w-0">
                     <img
-                      src={APP_LOGO}
+                      src="/logo.png"
                       className="h-8 w-8 rounded-md object-cover ring-1 ring-border shrink-0"
-                      alt="Logo"
+                      alt="Auto Influencer"
                     />
                     <span className="font-semibold tracking-tight truncate">
-                      {APP_TITLE}
+                      Auto Influencer
                     </span>
                   </div>
                   <button

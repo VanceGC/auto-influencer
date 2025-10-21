@@ -41,9 +41,9 @@ export default function Home() {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              {APP_LOGO && <img src={APP_LOGO} alt={APP_TITLE} className="h-10 w-10" />}
+              <img src="/logo.png" alt="Auto Influencer" className="h-10 w-10" />
               <span className="font-bold text-2xl bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                {APP_TITLE}
+                Auto Influencer
               </span>
             </div>
 
@@ -507,8 +507,8 @@ export default function Home() {
             {/* Brand */}
             <div>
               <div className="flex items-center gap-3 mb-4">
-                {APP_LOGO && <img src={APP_LOGO} alt={APP_TITLE} className="h-8 w-8" />}
-                <span className="font-bold text-xl text-white">{APP_TITLE}</span>
+                <img src="/logo.png" alt="Auto Influencer" className="h-8 w-8" />
+                <span className="font-bold text-xl text-white">Auto Influencer</span>
               </div>
               <p className="text-sm">
                 AI-powered social media automation for influencers and content creators.
@@ -583,7 +583,7 @@ export default function Home() {
           </div>
 
           <div className="border-t border-slate-800 mt-8 pt-8 text-center text-sm">
-            <p>© 2024 {APP_TITLE}. All rights reserved.</p>
+            <p>© 2024 Auto Influencer. All rights reserved.</p>
           </div>
         </div>
       </footer>
