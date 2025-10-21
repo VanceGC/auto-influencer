@@ -2,7 +2,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
-import { Sparkles, Calendar, Share2 } from "lucide-react";
+import { Sparkles, Calendar, Share2, DollarSign } from "lucide-react";
 import { useLocation } from "wouter";
 
 export default function Home() {
@@ -22,23 +22,30 @@ export default function Home() {
               {APP_TITLE}
             </span>
           </div>
-          {user ? (
+          <div className="flex gap-3">
             <Button
-              onClick={() => setLocation("/dashboard")}
-              size="lg"
-              className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
+              onClick={() => setLocation("/pricing")}
+              variant="outline"
             >
-              Go to Dashboard
+              <DollarSign className="h-4 w-4 mr-2" />
+              Pricing
             </Button>
-          ) : (
-            <Button
-              onClick={() => (window.location.href = getLoginUrl())}
-              size="lg"
-              className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
-            >
-              Get Started
-            </Button>
-          )}
+            {user ? (
+              <Button
+                onClick={() => setLocation("/dashboard")}
+                className="bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600"
+              >
+                Go to Dashboard
+              </Button>
+            ) : (
+              <Button
+                onClick={() => (window.location.href = getLoginUrl())}
+                className="bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600"
+              >
+                Get Started
+              </Button>
+            )}
+          </div>
         </div>
       </header>
 

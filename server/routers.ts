@@ -3,9 +3,14 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { z } from "zod";
+import { subscriptionRouter } from "./subscriptionRouter";
+import { hasActiveSubscription, checkUsageLimit, incrementUsage } from "./subscriptionHelpers";
+import { adminRouter } from "./adminRouter";
 
 export const appRouter = router({
   system: systemRouter,
+  subscription: subscriptionRouter,
+  admin: adminRouter,
 
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
@@ -62,6 +67,17 @@ export const appRouter = router({
     generateImage: protectedProcedure
       .input(z.object({ prompt: z.string() }))
       .mutation(async ({ ctx, input }) => {
+        // Check subscription and usage limits
+        const hasSubscription = await hasActiveSubscription(ctx.user.id);
+        if (!hasSubscription) {
+          throw new Error("Active subscription required");
+        }
+
+        const usageCheck = await checkUsageLimit(ctx.user.id, "images");
+        if (!usageCheck.allowed) {
+          throw new Error(`Image generation limit reached (${usageCheck.limit}/month)`);
+        }
+
         const db = await import("./db");
         const { generateImage } = await import("./_core/imageGeneration");
         const id = `img_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
@@ -80,6 +96,7 @@ export const appRouter = router({
             contentUrl: result.url,
             status: "completed",
           });
+          await incrementUsage(ctx.user.id, "images");
           return { success: true, id, url: result.url };
         } catch (error: any) {
           await db.updateGeneratedContent(id, { status: "failed" });
@@ -89,6 +106,17 @@ export const appRouter = router({
     generateVideo: protectedProcedure
       .input(z.object({ prompt: z.string() }))
       .mutation(async ({ ctx, input }) => {
+        // Check subscription and usage limits
+        const hasSubscription = await hasActiveSubscription(ctx.user.id);
+        if (!hasSubscription) {
+          throw new Error("Active subscription required");
+        }
+
+        const usageCheck = await checkUsageLimit(ctx.user.id, "videos");
+        if (!usageCheck.allowed) {
+          throw new Error(`Video generation limit reached (${usageCheck.limit}/month)`);
+        }
+
         const db = await import("./db");
         const id = `vid_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 
@@ -106,6 +134,7 @@ export const appRouter = router({
           status: "completed",
           contentUrl: "https://placeholder.com/video",
         });
+        await incrementUsage(ctx.user.id, "videos");
 
         return { success: true, id };
       }),

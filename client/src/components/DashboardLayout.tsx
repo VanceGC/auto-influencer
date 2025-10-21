@@ -21,18 +21,19 @@ import {
 } from "@/components/ui/sidebar";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { useIsMobile } from "@/hooks/useMobile";
-import { LayoutDashboard, LogOut, PanelLeft, Sparkles, Calendar, Share2, FileText } from "lucide-react";
+import { LayoutDashboard, LogOut, PanelLeft, Sparkles, Calendar, Share2, FileText, Shield } from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { Button } from "./ui/button";
 
-const menuItems = [
+const getMenuItems = (userRole?: string) => [
   { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
   { icon: Sparkles, label: "Generate Content", path: "/generate" },
   { icon: Calendar, label: "Schedule Posts", path: "/schedule" },
   { icon: Share2, label: "Social Accounts", path: "/accounts" },
   { icon: FileText, label: "Templates", path: "/templates" },
+  ...(userRole === "admin" ? [{ icon: Shield, label: "Admin Panel", path: "/admin" }] : []),
 ];
 
 const SIDEBAR_WIDTH_KEY = "sidebar-width";
@@ -124,6 +125,7 @@ function DashboardLayoutContent({
   const isCollapsed = state === "collapsed";
   const [isResizing, setIsResizing] = useState(false);
   const sidebarRef = useRef<HTMLDivElement>(null);
+  const menuItems = getMenuItems(user?.role);
   const activeMenuItem = menuItems.find(item => item.path === location);
   const isMobile = useIsMobile();
 
