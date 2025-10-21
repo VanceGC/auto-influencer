@@ -85,4 +85,119 @@ export async function getUser(id: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Social Accounts
+export async function getUserSocialAccounts(userId: string) {
+  const db = await getDb();
+  if (!db) return [];
+  const { socialAccounts } = await import("../drizzle/schema");
+  return db.select().from(socialAccounts).where(eq(socialAccounts.userId, userId));
+}
+
+export async function createSocialAccount(account: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { socialAccounts } = await import("../drizzle/schema");
+  await db.insert(socialAccounts).values(account);
+}
+
+export async function deleteSocialAccount(accountId: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { socialAccounts } = await import("../drizzle/schema");
+  await db.delete(socialAccounts).where(eq(socialAccounts.id, accountId));
+}
+
+// Generated Content
+export async function getUserGeneratedContent(userId: string, limit = 50) {
+  const db = await getDb();
+  if (!db) return [];
+  const { generatedContent } = await import("../drizzle/schema");
+  const { desc } = await import("drizzle-orm");
+  return db.select().from(generatedContent)
+    .where(eq(generatedContent.userId, userId))
+    .orderBy(desc(generatedContent.createdAt))
+    .limit(limit);
+}
+
+export async function createGeneratedContent(content: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { generatedContent } = await import("../drizzle/schema");
+  await db.insert(generatedContent).values(content);
+}
+
+export async function updateGeneratedContent(contentId: string, updates: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { generatedContent } = await import("../drizzle/schema");
+  await db.update(generatedContent)
+    .set(updates)
+    .where(eq(generatedContent.id, contentId));
+}
+
+export async function getGeneratedContentById(contentId: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const { generatedContent } = await import("../drizzle/schema");
+  const result = await db.select().from(generatedContent)
+    .where(eq(generatedContent.id, contentId))
+    .limit(1);
+  return result[0];
+}
+
+// Scheduled Posts
+export async function getUserScheduledPosts(userId: string) {
+  const db = await getDb();
+  if (!db) return [];
+  const { scheduledPosts } = await import("../drizzle/schema");
+  const { desc } = await import("drizzle-orm");
+  return db.select().from(scheduledPosts)
+    .where(eq(scheduledPosts.userId, userId))
+    .orderBy(desc(scheduledPosts.scheduledTime));
+}
+
+export async function createScheduledPost(post: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { scheduledPosts } = await import("../drizzle/schema");
+  await db.insert(scheduledPosts).values(post);
+}
+
+export async function updateScheduledPost(postId: string, updates: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { scheduledPosts } = await import("../drizzle/schema");
+  await db.update(scheduledPosts)
+    .set(updates)
+    .where(eq(scheduledPosts.id, postId));
+}
+
+export async function deleteScheduledPost(postId: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { scheduledPosts } = await import("../drizzle/schema");
+  await db.delete(scheduledPosts).where(eq(scheduledPosts.id, postId));
+}
+
+// Content Templates
+export async function getUserContentTemplates(userId: string) {
+  const db = await getDb();
+  if (!db) return [];
+  const { contentTemplates } = await import("../drizzle/schema");
+  return db.select().from(contentTemplates)
+    .where(eq(contentTemplates.userId, userId));
+}
+
+export async function createContentTemplate(template: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { contentTemplates } = await import("../drizzle/schema");
+  await db.insert(contentTemplates).values(template);
+}
+
+export async function deleteContentTemplate(templateId: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { contentTemplates } = await import("../drizzle/schema");
+  await db.delete(contentTemplates).where(eq(contentTemplates.id, templateId));
+}
