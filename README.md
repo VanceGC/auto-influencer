@@ -37,6 +37,8 @@ All plans include a 14-day free trial with no credit card required.
 
 ## 📦 Installation
 
+### Development
+
 ```bash
 # Install dependencies
 pnpm install
@@ -50,6 +52,18 @@ pnpm db:push
 # Start development server
 pnpm dev
 ```
+
+### Production Deployment
+
+**For CyberPanel Users** (Recommended if you already have CyberPanel):
+- See [CYBERPANEL_DEPLOYMENT.md](./CYBERPANEL_DEPLOYMENT.md) for step-by-step guide
+- Works with existing public_html folder structure
+- Includes OpenLiteSpeed reverse proxy configuration
+
+**For Fresh Ubuntu 24.04 Server**:
+- See [QUICKSTART.md](./QUICKSTART.md) for 15-minute setup
+- See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed instructions
+- Includes Nginx, PM2, and SSL configuration
 
 ## 🔑 Required Environment Variables
 
